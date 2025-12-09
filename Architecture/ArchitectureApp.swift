@@ -9,9 +9,17 @@ import SwiftUI
 
 @main
 struct ArchitectureApp: App {
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationStack {
+                TestFeatureScreen(presenter: TestFeaturePresenter()) { routing in
+                    switch routing {
+                    case .feature2:
+                        Text("Feature 2")
+                    }
+                }
+            }
         }
     }
 }
